@@ -1,0 +1,111 @@
+/* Drillionaire's site (S19 spec 6): system font stacks, no web fonts, nothing fetched from anywhere else. */
+:root {
+  --bg: #0b1022;
+  --bg-2: #141c3a;
+  --edge: #4a5fb0;
+  --gold: #ffd23f;
+  --text: #eef4ff;
+  --muted: #b8c4e0;
+  --link: #9fdcff;
+  --on-gold: #241400;
+  --shadow: rgba(0, 0, 0, .35);
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  padding: 0 16px 48px;
+}
+
+.wrap { max-width: 760px; margin: 0 auto; }
+
+img { image-rendering: pixelated; max-width: 100%; height: auto; }
+
+header { text-align: center; padding: 36px 0 20px; }
+header .icon { display: block; margin: 0 auto 16px; width: 96px; height: 96px; border-radius: 22%; }
+header .logo { display: inline-block; line-height: 0; }
+header .logo img { width: min(100%, 402px); }
+.tagline {
+  font: 700 13px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--link);
+  margin-top: 14px;
+  letter-spacing: 2px;
+}
+
+nav { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 0 0 24px; }
+
+nav a {
+  font: 700 13px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--bg-2);
+  border: 2px solid var(--edge);
+  border-bottom-width: 4px;
+  padding: 11px 14px;
+  border-radius: 4px;
+}
+
+nav a[aria-current="page"] { background: var(--gold); border-color: #a37a0c; color: var(--on-gold); }
+nav a:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.panel {
+  background: var(--bg-2);
+  border: 3px solid var(--edge);
+  border-radius: 6px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 0 var(--shadow);
+}
+
+h1, h2 { color: var(--gold); line-height: 1.3; letter-spacing: .5px; }
+h1 { font-size: 26px; margin: 0 0 14px; }
+h2 { font-size: 19px; margin: 26px 0 8px; }
+.panel > h2:first-child { margin-top: 0; }
+
+p, li { color: var(--text); }
+ul, ol { padding-left: 22px; }
+.muted { color: var(--muted); font-size: 15px; }
+
+a { color: var(--link); }
+
+.email { display: inline-block; font-weight: 700; font-size: 19px; overflow-wrap: anywhere; }
+
+.shots { display: flex; gap: 12px; justify-content: center; margin: 18px 0 0; padding: 0; list-style: none; }
+.shots li { flex: 1 1 0; min-width: 0; max-width: 220px; }
+.shots img { display: block; width: 100%; border: 3px solid var(--edge); border-radius: 6px; }
+
+.store a {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--on-gold);
+  background: var(--gold);
+  padding: 10px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 32px; }
+footer .strip {
+  height: 10px;
+  background: repeating-linear-gradient(90deg, #6b4423 0 12px, #53341a 12px 24px);
+  border-top: 4px solid #5aa63a;
+  border-radius: 3px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .panel { padding: 18px 16px; }
+  h1 { font-size: 22px; }
+  nav a { font-size: 12px; padding: 10px 10px; }
+  .shots { gap: 8px; }
+}
